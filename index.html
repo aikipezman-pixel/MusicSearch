@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5 Music Search Project</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#" class="content__logo">
+                <img src="images/DR. SPIN Music Pharmacy Logo.png" alt="Dr. Spin">
+            </a>
+                <div class="content__menu">
+                    <ul class="menu__list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="search.html">Album Finder</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+        </nav>
+            <div class="content__wrapper--searchbar">
+                <h1>Search for your favorite albums and artists</h1>
+                <input type="text" id="searchInput" placeholder="Search albums...">
+            </div>
+    </header>
+    <main>
+        <div class="container">
+            <div class="search__description">
+                <h2>Search Results</h2>
+                <p>Find your favorite albums and artists easily!</p>
+            </div>
+            <div class="search__sort">
+                <select id="sortSelect">
+                <option value="title">Sort by Title</option>
+                <option value="artist">Sort by Artist</option>
+                <option value="release_date">Sort by Release Date</option>
+                </select>
+            </div>
+            <div class="search__filter">
+                <select id="filterArtist">
+                <option value="all">All Artists</option>
+                </select>
+            </div> 
+        </div>
+        <div class="albums__list">
+        </div>
+    </main>
+    <footer>
+    <p>Dr. Spin's Music Pharmacy</p>
+</footer>
+</body>
+</html>

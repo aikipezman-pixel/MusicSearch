@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Asimovian&family=Inter:wght@400;500;600;700&display=swap');
+
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+header {
+    background-image: url("images/Glossy Violet Vinyl Record.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+}
+
+.content__logo img {
+    width: 150px;
+    height: auto;
+    display: block;
+}
+
+.content__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu__list {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.content__wrapper--searchbar {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    color: white;
+    gap: 30px;
+    margin-top: 40px;
+    padding-bottom: 60px;
+
+}
+
+.content__wrapper--searchbar h1 {
+    text-align: center;
+    font-family: 'Asimovian', sans-serif;
+}
+
+.menu__list a {
+    text-decoration: none;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 185px;
+}
+
+#searchInput {
+    width: 100%;
+    max-width: 500px;
+    padding: 15px;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.albums__list {
+    display: grid;
+    justify-items: stretch;
+    grid-template-columns: repeat(3, 1fr);
+    gap:20px;
+}
+
+.album img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 200px;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.album {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.album p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.album h3 {
+    font-size: 1.2rem;
+    margin-bottom: -5px;
+}
+
+
+.album:hover img {
+    transform: scale(1.05);
+}
+
+.skeleton-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #ddd;
+    border-radius: 4px;
+}
+
+.skeleton-title {
+    width: 85%;
+    height: 14px;
+    background-color: #ddd;
+    border-radius: 4px;
+}
+
+.skeleton-artist {
+    width: 55%;
+    height: 10px;
+    background-color: #ddd;
+    border-radius: 4px;
+}
+
+footer {
+    text-align: center;
+}
+
+/* Responsive behaviors */
+
+@media (max-width: 768px) {
+    .albums__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px){
+    .navbar {
+        flex-direction: column;
+    }
+    .albums__list {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .content__wrapper--searchbar {
+       margin-top: 0;
+    }
+
+    .menu__list {
+        padding-left: 0;
+    }
+    .container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+        text-align: center;
+    }
+
+}

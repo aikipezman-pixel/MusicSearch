@@ -1,0 +1,118 @@
+const albumsList = document.querySelector(".albums__list");
+
+const searchInput = document.querySelector("#searchInput");
+
+const sortSelect = document.querySelector("#sortSelect");
+
+const filterArtist = document.querySelector("#filterArtist");
+
+let albums = [];
+
+function renderAlbums() {
+    const selectedArtist = filterArtist.value;
+    let displayedAlbums = albums;
+        if (selectedArtist !== "all") {
+            displayedAlbums = albums.filter((album) => album.artistName === selectedArtist);
+        } 
+    albumsList.innerHTML = '';
+           displayedAlbums.map((album) => {
+                    albumsList.innerHTML += `
+                    <div class="album">
+                        <img src="${album.artworkUrl100}" alt="${album.collectionName}">
+                        <h3>${album.collectionName}</h3>
+                        <p>${album.artistName}</p>
+                    </div>
+                    `;
+                })
+}
+
+function sortAlbums() {
+    const sortValue = sortSelect.value;
+            console.log(sortValue);
+            if (sortValue === "artist") {
+                console.log("Before:", albums.map(album => album.artistName));
+
+                albums.sort((a, b) => {
+                return a.artistName.localeCompare(b.artistName);
+            });
+            }
+            else if (sortValue === "title") {
+                albums.sort((a, b) => {
+                    return a.collectionName.localeCompare(b.collectionName);
+                });
+            }
+            else if (sortValue === "release_date") {
+                albums.sort((a, b) => {
+                    return new Date(a.releaseDate).getTime()
+                         - new Date(b.releaseDate).getTime();
+                 });
+                }}
+
+function populateArtistFilter() {
+    filterArtist.innerHTML = '<option value="all">All Artists</option>';
+    const artistNames = albums.map((album) => {
+        return album.artistName;
+    });
+    const uniqueArtists = [...new Set(artistNames)];
+    const artistOptions = uniqueArtists.map((artist) => {
+        return `<option value="${artist}">${artist}</option>`;
+    }).join('');
+    filterArtist.innerHTML += artistOptions;
+}
+
+searchInput.addEventListener("input", () => {
+    const searchTerm = searchInput.value;
+    console.log(searchTerm);
+        if (searchTerm.length === 0) {
+        albumsList.innerHTML = '';
+        albums = [];
+        populateArtistFilter();
+        return;
+        }
+    const url = `https://itunes.apple.com/search?term=${searchTerm}&entity=album&limit=6`;
+
+        //albumsList.innerHTML = '<p> Loading albums....</p>';
+
+    const skeletons = [1,2,3,4,5,6];
+    const skeletonHTML = skeletons.map((item) => {
+        return `
+            <div class="album skeleton">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-artist"></div>
+            </div>
+        `;
+    }).join('');
+    albumsList.innerHTML = skeletonHTML;
+        fetch(url)
+            .then((response) => {
+                return response.json();
+            })
+            .then((results) => {
+                albums = results.results;
+                albumsList.innerHTML = '';
+                populateArtistFilter()
+                if (albums.length === 0) {
+                    albumsList.innerHTML = `<p class="no-results">No albums found. Please try again</p>`;
+                    return;
+                }
+                sortAlbums();
+                renderAlbums();
+            })
+            .catch((error) => {
+                albumsList.innerHTML = `<p class="no-results">Unable to load albums. Please try again </p>`;
+                console.log(error);
+            });
+        });
+        sortSelect.addEventListener("change", () => {
+            sortAlbums();
+            renderAlbums();
+            })
+
+filterArtist.addEventListener("change", () => {
+    renderAlbums();
+});
+           
+            
+
+        
