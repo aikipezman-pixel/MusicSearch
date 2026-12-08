@@ -7,6 +7,7 @@ const sortSelect = document.querySelector("#sortSelect");
 const filterArtist = document.querySelector("#filterArtist");
 
 let albums = [];
+let latestRequestId = 0;
 
 function renderAlbums() {
     const selectedArtist = filterArtist.value;
@@ -62,6 +63,8 @@ function populateArtistFilter() {
 
 searchInput.addEventListener("input", () => {
     const searchTerm = searchInput.value;
+    latestRequestId = latestRequestId + 1;
+    const requestId = latestRequestId;
     console.log(searchTerm);
         if (searchTerm.length === 0) {
         albumsList.innerHTML = '';
@@ -89,6 +92,9 @@ searchInput.addEventListener("input", () => {
                 return response.json();
             })
             .then((results) => {
+                if (requestId !== latestRequestId) {
+                    return;
+            }
                 albums = results.results;
                 albumsList.innerHTML = '';
                 populateArtistFilter()
@@ -100,6 +106,9 @@ searchInput.addEventListener("input", () => {
                 renderAlbums();
             })
             .catch((error) => {
+                   if (requestId !== latestRequestId) {
+                    return;
+                    }
                 albumsList.innerHTML = `<p class="no-results">Unable to load albums. Please try again </p>`;
                 console.log(error);
             });
