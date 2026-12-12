@@ -68,6 +68,14 @@ header {
     padding: 20px 13%;
 }
 
+#sortSelect, #filterArtist {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #76558f;
+    font-family: inherit;
+    cursor: pointer;
+}
+
 #searchInput {
     width: 100%;
     max-width: 500px;
@@ -86,6 +94,7 @@ header {
     justify-items: stretch;
     grid-template-columns: repeat(3, 1fr);
     gap:20px;
+    padding: 20px;
 }
 
 .album img {

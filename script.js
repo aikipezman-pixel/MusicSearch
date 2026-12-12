@@ -29,10 +29,7 @@ function renderAlbums() {
 
 function sortAlbums() {
     const sortValue = sortSelect.value;
-            console.log(sortValue);
             if (sortValue === "artist") {
-                console.log("Before:", albums.map(album => album.artistName));
-
                 albums.sort((a, b) => {
                 return a.artistName.localeCompare(b.artistName);
             });
@@ -65,17 +62,13 @@ searchInput.addEventListener("input", () => {
     const searchTerm = searchInput.value;
     latestRequestId = latestRequestId + 1;
     const requestId = latestRequestId;
-    console.log(searchTerm);
-        if (searchTerm.length === 0) {
-        albumsList.innerHTML = '';
         albums = [];
         populateArtistFilter();
+        if (searchTerm.length === 0) {
+        albumsList.innerHTML = '';
         return;
         }
     const url = `https://itunes.apple.com/search?term=${searchTerm}&entity=album&limit=6`;
-
-        //albumsList.innerHTML = '<p> Loading albums....</p>';
-
     const skeletons = [1,2,3,4,5,6];
     const skeletonHTML = skeletons.map((item) => {
         return `
@@ -89,6 +82,9 @@ searchInput.addEventListener("input", () => {
     albumsList.innerHTML = skeletonHTML;
         fetch(url)
             .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Unable to fetch albums");
+                }  
                 return response.json();
             })
             .then((results) => {
@@ -114,11 +110,17 @@ searchInput.addEventListener("input", () => {
             });
         });
         sortSelect.addEventListener("change", () => {
+            if (albums.length === 0) {
+                return;
+        }
             sortAlbums();
             renderAlbums();
             })
 
 filterArtist.addEventListener("change", () => {
+    if (albums.length === 0) {
+        return;
+    }
     renderAlbums();
 });
            
